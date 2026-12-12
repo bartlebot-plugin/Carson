@@ -41,7 +41,7 @@ In the user's Carson folder, under `Money/Budget/`:
 | `transactions-YYYY.csv` | Every transaction for the year: date, description, amount, category, account, sorted_by, id |
 | `category-rules.md` | How this household's merchants map to categories, one line each: `text in the description → Category`. Below the rules, a short "Notes" section for anything a rule cannot say ("the hardware store is Home upkeep unless it is over $500; then ask") |
 
-And `_system/scripts/budget.py`, the arithmetic, written out of this skill's `references/budget-program.md` (follow "Writing it out" in that file). All of these are plain files the user can open.
+And `_system/scripts/budget.py`, the arithmetic, copied from this skill's `scripts/` folder. All of these are plain files the user can open.
 
 Conventions in the transactions file:
 
@@ -130,7 +130,7 @@ Mention these in the report and leave them for the user: an amount more than twi
 
 Never add up money by hand. Run the script.
 
-1. Make sure `_system/scripts/budget.py` matches the program in this skill's `references/budget-program.md`: write the program out of that file, following "Writing it out" there, and replace the folder's copy if it differs.
+1. Make sure `_system/scripts/budget.py` matches the copy in this skill's `scripts/` folder; replace it if this skill's is newer.
 2. Run it from the Carson folder, with today's date as the user's local date:
 
    `python3 -I -B _system/scripts/budget.py --budget Money/Budget/budget-YYYY.csv --transactions Money/Budget/transactions-YYYY.csv --year YYYY --today YYYY-MM-DD --out _system/budget-page.json --name <what Carson calls the user>`
@@ -153,9 +153,9 @@ How the figures work, for answering questions:
 
 The page works the way Carson's Desk does: the page itself never changes, and Carson fills its database. It needs the same two tools (read the `desk` skill's "Tools this needs"); if they are missing, say the page can't be updated from here and give the figures in the conversation instead.
 
-**Building it (first time):** write the page out of `references/budget-page.md` in this skill's folder, following "Writing it out" in that file, and publish the result, exactly as it is, as a new private page titled "Carson's Budget"; give it the `db` capability with default rules; record its address as `money.page_url` in the profile. Never share the page.
+**Building it (first time):** publish `budget-template.html` from this skill's folder, exactly as it is, as a new private page titled "Carson's Budget"; give it the `db` capability with default rules; record its address as `money.page_url` in the profile. Never share the page.
 
-**Keeping the page itself up to date:** the profile records which template the page has, as `money.page_template` (the `version` at the top of this file when the page was last published). Before an update, if it is missing or differs from this file's version, write the page out of `references/budget-page.md` and publish it again to the same page, exactly as it is, keep it private, and record the new value.
+**Keeping the page itself up to date:** the profile records which template the page has, as `money.page_template` (the `version` at the top of this file when the page was last published). Before an update, if it is missing or differs from this file's version, publish `budget-template.html` again to the same page, exactly as it is, keep it private, and record the new value.
 
 **Updating it:** after running the script, write each entry in `_system/budget-page.json` to the page's database at the path given by its key (`budget/meta`, `months/YYYY-MM`, `years/YYYY`), replacing what was there.
 

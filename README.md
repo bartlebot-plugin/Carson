@@ -1,3 +1,5 @@
+![Carson: keep your household files, calendars, and todos in proper order.](Carson-banner.png)
+
 # Carson
 
 A household filing and admin assistant for Claude, for people who would rather not think about paperwork.
@@ -6,7 +8,7 @@ You hand Carson a document: a bill, a letter, an insurance policy, a photo of so
 
 Carson is built for people who are comfortable with email and a web browser and not much else. It asks one question at a time, in plain words.
 
-**Status (version 0.18.0).** Carson covers setup, filing, the daily and weekly routines, Carson's Desk, a household budget, papers kept either in Google Drive or in a folder on a computer, papers you already had, shared households, and house procedures. Its author uses it every day. The newest parts (shared households, bringing in old papers, and live Outlook calendar reading) have not yet been tried by other people.
+**Status (version 0.18.1).** Carson covers setup, filing, the daily and weekly routines, Carson's Desk, a household budget, papers kept either in Google Drive or in a folder on a computer, papers you already had, shared households, and house procedures. Its author uses it every day. The newest parts (shared households, bringing in old papers, and live Outlook calendar reading) have not yet been tried by other people.
 
 ## What Carson does
 
@@ -73,7 +75,7 @@ The full notice is at [bartlebot.com/carson/privacy.html](https://bartlebot.com/
 
 ## How it is built
 
-Carson is a set of plain-text instructions (skills), note templates, two web page templates (Carson's Desk and Carson's Budget), and one short program that does the budget arithmetic. The two pages and the program are kept as text inside three of the instruction files (`skills/desk/references/desk-page.md`, `skills/money/references/budget-page.md`, and `skills/money/references/budget-program.md`), where anyone can read them. Claude writes each one out to a file when it is needed: the pages to publish them in your Claude account, the program to run it on your budget files. The program reads your two budget files and writes one file of results; it uses no network and changes nothing else. Carson includes no servers and no hidden instructions; every file is readable. Each page keeps its data in a private database attached to that page in your own Claude account. If you use the budget, that includes your spending figures and, unless you choose totals only, your individual purchases. The Desk reads your Todoist tasks, and today's and tomorrow's events from Google Calendar or Outlook, only if you use them and allow it. It reads the calendar and never changes it.
+Carson is a set of plain-text instructions (skills), note templates, two web page templates (Carson's Desk and Carson's Budget), and one short program, `budget.py`, that does the budget arithmetic. The program reads your two budget files and writes one file of results; it uses no network and changes nothing else. Carson includes no servers and no hidden instructions; every file is readable. Each page keeps its data in a private database attached to that page in your own Claude account. If you use the budget, that includes your spending figures and, unless you choose totals only, your individual purchases. The Desk reads your Todoist tasks, and today's and tomorrow's events from Google Calendar or Outlook, only if you use them and allow it. It reads the calendar and never changes it.
 
 | Skill | Purpose |
 |---|---|

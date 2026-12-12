@@ -36,7 +36,7 @@ Replacing or removing entries in the Desk's database is not deleting anything of
 
 ## Building the Desk (first time)
 
-1. Write the page out of `references/desk-page.md` in this skill's folder, following "Writing it out" in that file, and publish the result, exactly as it is, as a new private page titled "Carson's Desk".
+1. Publish `desk-template.html` from this skill's folder, exactly as it is, as a new private page titled "Carson's Desk".
 2. Set the page's capabilities:
    - always `db`, with default rules;
    - when the profile's `todos.app` is `todoist`, also `mcp` for the Todoist connector, limited to the two tools `find-tasks` and `complete-tasks`, and a third, `find-activity`, when any weekly goal is tied to a Todoist task (the page reads that task's ticks with it). If a goal is tied later, set the page's capabilities again with all three before refreshing; the user may be asked once more to allow the page to use Todoist. Use the connector's display name exactly as it appears among the user's connectors;
@@ -52,7 +52,7 @@ With Todoist, Google Calendar, or Outlook, the first time the user opens the pag
 
 ## Keeping the page itself up to date
 
-The page is a copy of the page in `references/desk-page.md` made when it was built, so a newer Carson may carry a newer template. The profile records which one the page has, as `desk.template` (the `version` at the top of this file when the page was last published). At each refresh, if `desk.template` is missing or differs from this file's version, write the page out of `references/desk-page.md` and publish it again to the same page, exactly as it is, keep the page private, set its capabilities again as in step 2 above, and record the new `desk.template`. The page's database is untouched by this.
+The page is a copy of `desk-template.html` made when it was built, so a newer Carson may carry a newer template. The profile records which one the page has, as `desk.template` (the `version` at the top of this file when the page was last published). At each refresh, if `desk.template` is missing or differs from this file's version, publish `desk-template.html` again to the same page, exactly as it is, keep the page private, set its capabilities again as in step 2 above, and record the new `desk.template`. The page's database is untouched by this.
 
 ## Refreshing the Desk
 
@@ -143,4 +143,4 @@ Do not announce routine refreshes. If the user asks to see the Desk, refresh it 
 
 ## If something is wrong with the page
 
-If the user says the Desk looks broken or will not load, check that the page still exists and has its capabilities. Write the page out of `references/desk-page.md` again and republish it to the same page if it has been changed, set the capabilities again, and refresh. Never build a second Desk while `desk.url` points to a working one.
+If the user says the Desk looks broken or will not load, check that the page still exists and has its capabilities. Republish `desk-template.html` to the same page if it has been changed, set the capabilities again, and refresh. Never build a second Desk while `desk.url` points to a working one.

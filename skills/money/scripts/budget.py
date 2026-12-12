@@ -1,22 +1,3 @@
-# Carson's budget arithmetic: the program
-
-This file holds the short program that does the budget arithmetic. It reads the user's budget and transaction files, adds them up, and writes one file of totals for the Budget page. It uses no network and changes nothing else.
-
-It is kept here as text, inside the one code block below, because Carson ships as plain text files only.
-
-## Writing it out
-
-Copy everything inside the code block to a file named `budget.py`, exactly as it is. Use a command, never retyping:
-
-    awk '/^```python$/{f=1;next} /^```$/{f=0} f' "<this file>" > budget.py
-
-Then check the copy: it must have exactly 355 lines, its first line must be `"""Carson's budget arithmetic.`, and its last line must be `    main()`. If it does not match, do not use it; say what happened.
-
-If no command can be run in this session, read this file and write the block to `budget.py` with the file-writing tool, changing nothing, then make the same check.
-
-## The program
-
-```python
 """Carson's budget arithmetic.
 
 Reads a budget file and a transactions file (both plain CSV), works out each
@@ -372,4 +353,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-```

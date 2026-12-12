@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.1 — 2026-12-12
+
+- The two page templates and the budget program are ordinary files again (`skills/desk/desk-template.html`, `skills/money/budget-template.html`, `skills/money/scripts/budget.py`), and the skills use them directly. In 0.16.0 they had been moved into Markdown files to meet the Anthropic directory's rules; Carson is no longer being submitted there. The pages and the program themselves are unchanged.
+- The banner is back at the top of the README.
+
 ## 0.18.0 — 2026-12-12
 
 - Decisions. Things Carson works out that need more than a yes or no to a todo (a filing rule to adopt, papers to move or rename, a paper it could not identify, a step in a house procedure) are now written down once, in full, as decisions, each with Carson's own recommendation. Carson's Desk shows them under "Waiting for your answer," each with four buttons: Approve, Modify, Postpone, and Ignore. The full text is one tap away. Small routine ones are gathered under a single "Approve all" button. Nothing changes until you answer; Carson carries your answers out the next time it runs, and an ignored decision is never raised again. Without a Desk, say "show my decisions."

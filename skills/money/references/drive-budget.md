@@ -53,9 +53,9 @@ When a category is added, renamed, or removed in the Budget tab, bring the Total
    - the Totals tab, A1 to M, as `totals.csv`, exactly as read;
    - the transactions of this month and last month as `recent.csv`, with the first seven columns, for the lists on the page.
 
-   Then write the program out of `budget-program.md` (beside this file) into the working folder as `budget.py`, following "Writing it out" in that file, and run it:
+   Then run the script from this skill's `scripts/` folder:
 
-   `python3 -I -B budget.py --budget budget.csv --totals totals.csv --transactions recent.csv --only-months 2 --year YYYY --today YYYY-MM-DD --out budget-page.json --name <what Carson calls the user> --source <statements or tiller>`
+   `python3 -I -B <this skill's folder>/scripts/budget.py --budget budget.csv --totals totals.csv --transactions recent.csv --only-months 2 --year YYYY --today YYYY-MM-DD --out budget-page.json --name <what Carson calls the user> --source <statements or tiller>`
 
    Add `--no-detail` when `money.show_detail` is false. Read what it prints, as in folder mode. A line starting `NOT LISTED:` means some transactions carry a category name that is not in the budget (usually a spelling difference): find it in column D, correct it, read the totals again, and run the script again.
 5. **Update the page.** Write `budget/meta`, `years/YYYY`, and the two `months/…` entries the script produced. Leave the page's earlier months as they are.

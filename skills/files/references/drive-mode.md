@@ -13,7 +13,7 @@ Everything the other Carson skills say still applies. Wherever a skill names a f
 | `_system/settings.md` | A Google Doc named **`Carson settings`**, in `_system`. This exact name is how Carson finds the folder again |
 | The user's documents (PDFs, photos, Word files) | The same files, unchanged, in Drive |
 | `CLAUDE.md` | Not used. Leave it out |
-| `_system/scripts/` | Not used. The budget program is written out of the plugin's own copy each time |
+| `_system/scripts/` | Not used. Scripts run from the plugin's own copy |
 
 Write notes as plain text with Markdown marks (`#` headings, `-` lines), exactly as in folder mode, so the same note reads the same in either mode. Do not use Docs formatting, tables, or checkboxes; the plain marks are what Carson reads back.
 
