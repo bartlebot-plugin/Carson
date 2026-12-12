@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.18.0 — 2026-12-12
+
+- Decisions. Things Carson works out that need more than a yes or no to a todo (a filing rule to adopt, papers to move or rename, a paper it could not identify, a step in a house procedure) are now written down once, in full, as decisions, each with Carson's own recommendation. Carson's Desk shows them under "Waiting for your answer," each with four buttons: Approve, Modify, Postpone, and Ignore. The full text is one tap away. Small routine ones are gathered under a single "Approve all" button. Nothing changes until you answer; Carson carries your answers out the next time it runs, and an ignored decision is never raised again. Without a Desk, say "show my decisions."
+- The weekly review's suggestions about how Carson files, and the weekly tidy's findings that a yes can settle, now arrive as decisions. A paper set aside in a run nobody was watching arrives as a decision too, with Carson's best guess if it has one.
+- A house procedure can put its own decisions on the Desk.
+- The record is a new note, `_system/decisions.md`. `_system/proposals.md` is no longer used; anything waiting in it is carried over.
+
+## 0.17.0 — 2026-12-12
+
+- Desk: an optional "Calories today" dial, at the top of the side column (on a phone, after "Today and tomorrow"). It reads a food log the user keeps in a Google Sheet, live and read-only, and shows calories left as the big number: green with more than 100 left, amber with 100 or fewer, red when over. With nothing logged yet, it shows the full budget. Off unless the user says "add calories to my desk"; it needs the Google Sheets connector.
+
 ## 0.16.2 — 2026-12-05
 
 - The icon is removed from the plugin. The directory refused it as an image it could not check. The plugin now contains no images.

@@ -27,7 +27,7 @@ todos:
 desk:
   url: ""                 # the address of Carson's Desk; empty = not built yet
   template: ""            # the desk skill version whose page template is published
-  sections: [events, dates, filed]   # what the Desk shows besides todos and suggestions: events | dates | filed | goals
+  sections: [events, dates, filed]   # what the Desk shows besides todos and suggestions: events | dates | filed | goals | calories (needs desk.calories; see the desk skill)
 
 money:
   on: false               # true once a budget has been set up

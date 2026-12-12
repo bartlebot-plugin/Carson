@@ -8,7 +8,7 @@ description: >
   the right folder, writes notes on what matters, and suggests todos and
   calendar events.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Filing
@@ -51,7 +51,7 @@ For each item, settle:
 When something cannot be settled:
 
 - In a live conversation, file the clear items first, then ask about the unclear ones, one question at a time ("This letter is addressed to J. Sample. Who is that?").
-- In a run nobody is watching, move the item to `_inbox/needs-a-look/` and add a line to `_system/pending.md` saying what is unclear.
+- In a run nobody is watching, move the item to `_inbox/needs-a-look/` and write a decision for it (decisions skill, `../decisions/SKILL.md`) under the topic "Needs a look." If Carson has a likely answer, the title proposes it ("File the scan from Dec 3 as a water bill, under Home, Utilities") and Carson suggests Approve. If not, the title says what is unclear ("Say who J. Sample is, on the letter from Dec 3") and Carson suggests Modify, so the user can say. Once it is answered, file the item the ordinary way, using what the user said. An ignored item stays in `needs-a-look`.
 
 Several pages or photos of one document are one item: file them together, and say so.
 
@@ -122,10 +122,10 @@ If the mail tools are not available in this conversation, say "I can't reach you
 
 A scheduled run follows the same steps with these differences:
 
-- Never ask. Unclear items go to `needs-a-look` with a line in `_system/pending.md`.
+- Never ask. Unclear items go to `needs-a-look` with a decision, as above.
 - Suggestions follow the tasks-and-dates skill's rule for unattended runs.
 - New folders are not created. An item that fits no folder goes to `needs-a-look`.
-- End with a short written summary: how many items were filed and where, how many were set aside and why, and how many suggestions are waiting.
+- End with a short written summary: how many items were filed and where, how many were set aside and why, and how many suggestions and decisions are waiting.
 
 ## Finding things later
 

@@ -22,6 +22,7 @@ The note may end with a list headed **Leave alone**: folders and files that belo
 - **Filing.** Before filing each inbox item, check the entries set off by files. An item that matches belongs to that procedure: do not file it the ordinary way. If the procedure may run on its own, or the user is in the conversation, run the procedure for it (once for the whole group of matching items). Otherwise leave the item where it is and add one line to the pending list: "<what arrived>. Say '<procedure name>' when you're ready." Never mention that a procedure's files are absent; that is the normal case.
 - **Questions.** When a question matches an entry, answer by that procedure's steps file and the files it names, not by Carson's own skill for that subject.
 - **"Takes the place of."** Do not set up, offer, or run the part of Carson the entry replaces. A household with its own budget system is never offered Carson's budget.
+- **Decisions.** A steps file may have Carson put things in front of the user to decide, by saying so in its steps ("put each proposed change on my Desk as a decision"). Carson writes each one as a decision under the procedure's name, as the decisions skill describes, and the user answers it on Carson's Desk or in conversation. Approved ones are carried out by the steps file; in a scheduled run, only if the entry says the procedure may run on its own.
 - **Briefs and reviews** may mention a procedure's last result in one line when its steps file says where that result is kept.
 
 ## Limits

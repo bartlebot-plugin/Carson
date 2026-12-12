@@ -6,7 +6,7 @@ You hand Carson a document: a bill, a letter, an insurance policy, a photo of so
 
 Carson is built for people who are comfortable with email and a web browser and not much else. It asks one question at a time, in plain words.
 
-**Status (version 0.16.2).** Carson covers setup, filing, the daily and weekly routines, Carson's Desk, a household budget, papers kept either in Google Drive or in a folder on a computer, papers you already had, shared households, and house procedures. Its author uses it every day. The newest parts (shared households, bringing in old papers, and live Outlook calendar reading) have not yet been tried by other people.
+**Status (version 0.18.0).** Carson covers setup, filing, the daily and weekly routines, Carson's Desk, a household budget, papers kept either in Google Drive or in a folder on a computer, papers you already had, shared households, and house procedures. Its author uses it every day. The newest parts (shared households, bringing in old papers, and live Outlook calendar reading) have not yet been tried by other people.
 
 ## What Carson does
 
@@ -18,7 +18,7 @@ Carson is built for people who are comfortable with email and a web browser and 
 - **Keeps short notes.** One index note per topic, plus a summary beside each important document.
 - **Suggests todos and calendar events,** and adds them only after you say yes. Works with Todoist, Google Calendar, and Outlook, or keeps its own simple lists.
 - **Briefs you each morning,** if you like: what is on today, what is due, and what it filed. An optional evening look back says what got done.
-- **Keeps a desk for you.** Carson's Desk is a private page showing what's on today, your todos with boxes to tick, and Carson's suggestions with Yes and No buttons.
+- **Keeps a desk for you.** Carson's Desk is a private page showing what's on today, your todos with boxes to tick, and Carson's suggestions with Yes and No buttons. Larger things Carson has worked out (a filing rule, a paper to move) wait there as decisions, each with Approve, Modify, Postpone, and Ignore.
 - **Keeps a simple budget,** if you like. You set a plan; Carson adds up what you spent from your bank statements (or from Tiller) and shows both on a private page, month by month and for the year. Carson only reads. It never moves money and never gives financial advice.
 - **Keeps itself tidy.** A weekly check makes sure the notes match the folders.
 - **Learns your preferences.** Tell Carson when it gets something wrong and it will remember. It learns only from what you tell it and from its own notes in your folder; it does not read Claude's memory or your past conversations.
@@ -86,6 +86,7 @@ Carson is a set of plain-text instructions (skills), note templates, two web pag
 | `tidy` | Checks that the folder is in order and accurate |
 | `learn` | Turns your corrections into standing rules, after you agree |
 | `desk` | Builds and refreshes Carson's Desk |
+| `decisions` | How Carson writes down a decision for you, and carries out your answer |
 | `money` | Keeps the budget files and builds Carson's Budget |
 | `help` | Answers questions about using Carson |
 

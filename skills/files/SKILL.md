@@ -68,7 +68,7 @@ The ordinary file tools do not reach the user's computer when device tools are i
 - **Long documents:** read the whole thing before filing. Facts on later pages (renewal dates, exclusions, signature dates) matter.
 - A photo or scan may be misread. House rules: long codes and numbers read from one are shown to the user for checking before they are used.
 
-If a document is unreadable (blurred, cut off, password-protected), do not file it under a guess. Ask the user for a better copy, or in a run nobody is watching, move it to `_inbox/needs-a-look/` with a line in `_system/pending.md`.
+If a document is unreadable (blurred, cut off, password-protected), do not file it under a guess. Ask the user for a better copy, or in a run nobody is watching, move it to `_inbox/needs-a-look/` and write a decision for it (the decisions skill).
 
 ### Naming files
 

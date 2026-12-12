@@ -7,7 +7,7 @@ description: >
   checks that the Carson folder is in order and accurate, fixes small things in
   Carson's own notes, and lists everything else for the user to decide.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Tidy
@@ -31,7 +31,7 @@ If the Carson folder cannot be seen, write nothing, say so in one sentence, and 
 5. **Index notes against folders.** A line in an index note that points to a file that is no longer there, and a filed document with no line in its topic's index note.
 6. **Summary notes.** An important document (per the filing protocol) with no summary note beside it, and a summary note whose document is gone.
 7. **Key dates.** Dates in `Reference/Key dates.md` that have passed.
-8. **Suggestions.** Lines in `_system/pending.md` older than 30 days, or whose date has passed.
+8. **Suggestions and decisions.** Lines in `_system/pending.md` older than 30 days, or whose date has passed, and decisions in `_system/decisions.md` waiting more than 30 days (the count only).
 9. **Duplicates.** Two files in the topic folders that are the same document.
 10. **Empty folders** created during filing and never used. Report only; they do no harm.
 11. **Second copies made by a syncing service,** in a shared household: a note or paper whose name carries "conflicted copy" or a bracketed number beside an identical name. Never merge or remove one. List both names and say which is newer.
@@ -63,6 +63,8 @@ Everything else is listed, not done: renaming, moving, indexing a hand-filed doc
 ## In a scheduled run
 
 Never ask. Make the fixes allowed above. Write everything else to `_system/tidy-report.md`, replacing the previous report's contents with the new list and its date, under the heading "Tidy report." If there is nothing to report, write "Everything is in order" and the date. The morning brief tells the user a report is waiting.
+
+Then write each thing in the report that the user can settle with a yes as a decision (decisions skill, `../decisions/SKILL.md`) under the topic "Tidy": one decision per kind of thing and folder ("Add two hand-filed papers in Home to my notes," "Rename three files in Auto to the usual pattern"), with the papers and what Carson would do with each listed in its Change line. Adding papers to Carson's notes may be marked small; moving or renaming a paper never is. What only the user can do (deleting a duplicate, choosing between a syncing service's two copies) stays in the report alone. When a tidy decision is approved, do it the way step 3 of "In a live conversation" describes.
 
 End the run with a three-line summary: what was fixed, how many things need the user, and whether the inbox has items waiting.
 

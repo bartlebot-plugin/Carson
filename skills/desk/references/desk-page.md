@@ -1,6 +1,6 @@
 # Carson's Desk: the page
 
-This file holds the web page behind Carson's Desk. The desk skill publishes it as a private page in the user's own Claude account. The page shows the user's todos, dates, and goals; it reads Todoist and the calendar only if the user allows it, and it sends nothing anywhere else.
+This file holds the web page behind Carson's Desk. The desk skill publishes it as a private page in the user's own Claude account. The page shows the user's todos, dates, decisions, goals, and (if they turn it on) today's calories; it reads Todoist, the calendar, and the food-log sheet only if the user allows it, and it sends nothing anywhere else.
 
 It is kept here as text, inside the one code block below, because Carson ships as plain text files only.
 
@@ -10,7 +10,7 @@ Copy everything inside the code block to a file named `index.html`, exactly as i
 
     awk '/^```html$/{f=1;next} /^```$/{f=0} f' "<this file>" > index.html
 
-Then check the copy: it must have exactly 949 lines, its first line must be `<!DOCTYPE html>`, and its last line must be `</html>`. If it does not match, do not use it; say what happened.
+Then check the copy: it must have exactly 1203 lines, its first line must be `<!DOCTYPE html>`, and its last line must be `</html>`. If it does not match, do not use it; say what happened.
 
 If no command can be run in this session, read this file and write the block to `index.html` with the file-writing tool, changing nothing, then make the same check.
 
@@ -99,6 +99,23 @@ button.yes { background: var(--accent); color: var(--panel); border: 2px solid v
 button.no { background: var(--panel); color: var(--ink); border: 2px solid var(--line); }
 .result { flex: none; font-weight: 700; color: var(--muted); }
 #waiting li { flex-wrap: wrap; }
+#decisions li.dec { flex-direction: column; gap: 8px; align-items: stretch; }
+.dec-top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.dec-rec { border-left: 4px solid var(--accent); padding-left: 12px; font-size: 0.97rem; }
+.dec-part { font-weight: 700; font-size: 0.97rem; margin-top: 4px; }
+.dec-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; margin-top: 4px; }
+.dec-text { background: var(--paper); border-radius: 8px; padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+.dec-text.now { color: var(--muted); }
+.dec-panel { background: var(--paper); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.dec-panel label { font-weight: 700; }
+.dec-row { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
+.dec-row > span { min-width: 0; overflow-wrap: anywhere; }
+.dec-err { color: var(--late); font-size: 0.95rem; }
+.dec-small { color: var(--muted); font-size: 0.93rem; }
+button.link { background: none; border: 0; color: var(--accent); padding: 4px 0; min-width: 0; text-decoration: underline; font-weight: 400; align-self: flex-start; flex: none; }
+button.stop { background: var(--late); color: var(--panel); border: 2px solid var(--late); }
+button:disabled { opacity: 0.55; cursor: default; }
+textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 8px; padding: 8px 12px; width: 100%; min-height: 5.5em; resize: vertical; display: block; box-sizing: border-box; }
 .toggle { display: flex; gap: 0; max-width: 100%; }
 .toggle button { border-radius: 0; background: var(--panel); color: var(--ink); border: 2px solid var(--line); min-width: 7em; }
 .toggle button:not(:last-child) { border-right: 0; }
@@ -133,7 +150,21 @@ li.editing { display: block; }
 .goalnote.met { color: var(--accent); font-weight: 700; }
 .grid.one { grid-template-columns: 1fr; }
 /* In one column (a phone), the goals go last, after today's events. */
-@media (max-width: 879px) { #desk-grid > .col { display: contents; } #s-goals { order: 10; } }
+@media (max-width: 879px) { #desk-grid > .col { display: contents; } #s-goals { order: 10; } #s-kcal { order: 5; } }
+/* Calories today: a half-circle dial. Green with room to spare, amber within 100, red when over. */
+:root { --ok: #2e6b2f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #8ccf8a; } }
+:root[data-theme="dark"] { --ok: #8ccf8a; }
+#s-kcal { text-align: center; }
+#kcal-dial svg { width: 100%; max-width: 260px; display: block; margin: 0 auto; }
+#kcal-dial .track { stroke: var(--line); }
+#kcal-dial .big { font-family: var(--body); font-weight: 700; font-size: 44px; font-variant-numeric: tabular-nums; }
+#kcal-dial .unit { font-family: var(--body); font-size: 15px; fill: var(--muted); }
+#kcal-dial path { fill: none; }
+#kcal-dial path.ok { stroke: var(--ok); } #kcal-dial text.ok { fill: var(--ok); }
+#kcal-dial path.near { stroke: var(--warn); } #kcal-dial text.near { fill: var(--warn); }
+#kcal-dial path.over { stroke: var(--late); } #kcal-dial text.over { fill: var(--late); }
+.kcal-line { color: var(--muted); margin: 2px 0 0; font-variant-numeric: tabular-nums; }
 footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 16px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 480px) { body { font-size: 18px; } .sample { margin-left: 0; } .when { width: 4.6em; } }
@@ -213,8 +244,10 @@ footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--lin
 
       <section aria-labelledby="h-wait" id="s-wait">
         <h2 id="h-wait">Waiting for your answer <span class="count" id="wait-count"></span></h2>
-        <p class="hint">Things Carson suggests adding. Nothing is added until you say yes.</p>
+        <p class="hint">Things Carson suggests. Nothing is added or changed until you say yes.</p>
         <ul id="waiting"></ul>
+        <h3 class="group" id="dec-head" hidden>For you to decide</h3>
+        <ul id="decisions"></ul>
       </section>
 
       <section aria-labelledby="h-goals" id="s-goals" hidden>
@@ -226,6 +259,12 @@ footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--lin
     </div>
 
     <div class="col" id="col-side">
+      <section aria-labelledby="h-kcal" id="s-kcal" hidden>
+        <h2 id="h-kcal">Calories today</h2>
+        <div id="kcal-dial"></div>
+        <p class="goalnote" id="kcal-note" role="status"></p>
+      </section>
+
       <section aria-labelledby="h-today" id="s-today">
         <h2 id="h-today">Today and tomorrow</h2>
         <ul id="events"></ul>
@@ -268,7 +307,7 @@ const fmtShort = d => d.toLocaleDateString(undefined, { month: "short", day: "nu
 const weekEnd = () => (7 - new Date().getDay()) % 7;
 const todayIso = () => { const d = today0(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
-const S = { meta: null, todos: [], all: [], events: [], dates: [], filed: [], waiting: [], book: [], goals: [], goalLog: [], goalDone: {}, goalNote: "", todoNote: "", live: null, calNote: "", ready: false, view: "desk", editing: "", removing: "", dirty: false, dEditing: "", dRemoving: "" };
+const S = { meta: null, todos: [], all: [], events: [], dates: [], filed: [], waiting: [], decisions: [], dOpen: {}, dShown: {}, dOpened: {}, dBusy: {}, dErr: {}, dDraft: {}, dAll: false, book: [], goals: [], goalLog: [], goalDone: {}, goalNote: "", todoNote: "", live: null, calNote: "", ready: false, view: "desk", editing: "", removing: "", dirty: false, dEditing: "", dRemoving: "" };
 let db = null, mcp = null, todoistWatch = null;
 
 function shortOf(t) { return t.short || String(t.title || "").split(",")[0].replace(/^(pay|call|book|sign and return|renew|gather|send|schedule)\s+/i, "").toLowerCase(); }
@@ -360,8 +399,19 @@ function answerText(w) {
   return "";
 }
 
+// The count beside "Waiting for your answer" covers both lists: suggested todos and events, and decisions.
+function waitCount() {
+  const a = S.waiting.filter(w => !w.answer).length, b = S.decisions.filter(d => !dDone(d)).length;
+  const bits = [];
+  if (a) bits.push(a + (a === 1 ? " suggestion" : " suggestions"));
+  if (b) bits.push(b + (b === 1 ? " decision" : " decisions"));
+  el("wait-count").textContent = bits.length ? bits.join(", ") : "all answered";
+  el("s-wait").hidden = S.waiting.length === 0 && S.decisions.length === 0;
+  el("waiting").hidden = S.waiting.length === 0;
+  el("dec-head").hidden = S.waiting.length === 0 || S.decisions.length === 0;
+}
+
 function renderWaiting() {
-  el("s-wait").hidden = S.waiting.length === 0;
   el("waiting").innerHTML = S.waiting.map(w =>
     '<li><span class="when">' + (w.kind === "event" ? "Calendar" : "Todo") + '</span>' +
     '<span class="main"><span class="title">' + esc(w.title) + '</span><span class="meta">' + [w.detail, w.from ? "From: " + w.from : ""].filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join("") + '</span></span>' +
@@ -370,19 +420,102 @@ function renderWaiting() {
       : '<span class="answer"><button type="button" class="yes" data-id="' + esc(w.id) + '" data-a="yes" aria-label="Yes, add ' + esc(w.title) + '">Yes</button>' +
         '<button type="button" class="no" data-id="' + esc(w.id) + '" data-a="no" aria-label="No, drop ' + esc(w.title) + '">No</button></span>') +
     '</li>').join("");
-  const left = S.waiting.filter(w => !w.answer).length;
-  el("wait-count").textContent = left ? left + (left === 1 ? " suggestion" : " suggestions") : "all answered";
+  waitCount();
+}
+
+// ---- decisions: things Carson has worked out and needs an answer on (a rule to adopt, a paper to move, a step in a house
+// procedure). Carson writes each one to "decisions". The page records the answer on it (status, note, decided_at) and changes
+// nothing else; Carson carries the answer out the next time it runs.
+const D_LABEL = { approved: "Approved", modified: "Your change", postponed: "Postponed", ignored: "Ignored" };
+const D_AFTER = { approved: "Carson will do this the next time it runs.", postponed: "Carson will bring it back.", ignored: "Carson won't raise this again." };
+const dDone = d => Object.prototype.hasOwnProperty.call(D_LABEL, d.status);
+const dParts = d => Array.isArray(d.parts) ? d.parts.filter(p => p && (p.proposed || p.now)) : [];
+const dSmall = d => d.minor === true && !dDone(d) && !S.dOpened[d.id];
+const dBtn = (cls, what, id, text, off) => '<button type="button" class="' + cls + '" data-d="' + what + '" data-id="' + esc(id) + '"' + (off ? " disabled" : "") + '>' + esc(text) + '</button>';
+
+function decisionCard(d) {
+  const off = !!S.dBusy[d.id], open = S.dOpen[d.id], parts = dParts(d), n = Number(d.postponed_count) || 0;
+  const hist = Array.isArray(d.history) ? d.history : [];
+  let h = '<li class="dec"><div class="dec-top"><span class="chip">' + esc(d.topic || "Carson") + '</span>' +
+    (n > 0 ? '<span class="dec-small">Postponed ' + n + (n === 1 ? " time" : " times") + '</span>' : "") + '</div>' +
+    '<div class="title">' + esc(d.title) + '</div>';
+  if (hist.length) h += '<div class="dec-small">Rewritten as you asked: ' + esc(hist[hist.length - 1]) + '</div>';
+  if (d.rec || d.why) h += '<div class="dec-rec">' + (d.rec ? '<strong>Carson suggests: ' + esc(d.rec) + '.</strong> ' : "") + esc(d.why) + '</div>';
+  if (parts.length) h += dBtn("link", "show", d.id, S.dShown[d.id] ? "Hide the details" : (parts.length > 1 ? "Show the details (" + parts.length + " changes)" : "Show the details"));
+  if (S.dShown[d.id]) parts.forEach(p => {
+    if (p.label) h += '<div class="dec-part">' + esc(p.label) + '</div>';
+    if (p.now) h += '<div class="dec-label">Now</div><div class="dec-text now">' + esc(p.now) + '</div>';
+    if (p.proposed) h += '<div class="dec-label">' + (p.now ? "Proposed" : "What Carson would do") + '</div><div class="dec-text">' + esc(p.proposed) + '</div>';
+  });
+  if (S.dErr[d.id]) h += '<div class="dec-err">' + esc(S.dErr[d.id]) + '</div>';
+  if (open === "modify") {
+    h += '<div class="dec-panel"><label for="dmod-' + esc(d.id) + '">What should Carson do differently?</label>' +
+      '<textarea id="dmod-' + esc(d.id) + '" data-id="' + esc(d.id) + '" placeholder="For example: put it under Pets instead."></textarea>' +
+      '<div class="dec-small">Carson follows your change the next time you talk to it. In a run nobody is watching, it rewrites this and asks again.</div>' +
+      '<div class="actions">' + dBtn("yes", "save", d.id, "Save my change", off) + dBtn("no", "cancel", d.id, "Cancel") + '</div></div>';
+  } else if (open === "ignore") {
+    h += '<div class="dec-panel"><strong>Ignore this for good?</strong><div class="dec-small">Nothing will change, and Carson won\'t ask about it again.</div>' +
+      '<div class="actions">' + dBtn("stop", "ignore-yes", d.id, "Ignore for good", off) + dBtn("no", "cancel", d.id, "Cancel") + '</div></div>';
+  } else {
+    h += '<div class="actions">' + dBtn("yes", "approve", d.id, "Approve", off) + dBtn("no", "modify", d.id, "Modify", off) +
+      dBtn("no", "postpone", d.id, "Postpone", off) + dBtn("no", "ignore", d.id, "Ignore", off) + '</div>';
+  }
+  return h + '</li>';
+}
+
+function decisionDone(d) {
+  return '<li><span class="main"><span class="title">' + esc(d.title) + '</span><span class="meta"><span>' +
+    esc(d.status === "modified" ? "Your change: " + (d.note || "") : D_AFTER[d.status]) + '</span>' +
+    (S.dErr[d.id] ? '<span class="dec-err">' + esc(S.dErr[d.id]) + '</span>' : "") + '</span></span>' +
+    '<span class="result">' + esc(D_LABEL[d.status]) + '</span>' + dBtn("link", "undo", d.id, "Undo", !!S.dBusy[d.id]) + '</li>';
+}
+
+// Small things (Carson marks them) wait together, with one button for all of them. Each can still be opened and decided alone.
+function decisionSmall(items) {
+  const busy = items.some(d => S.dBusy[d.id]), n = items.length;
+  let h = '<li class="dec"><div class="dec-top"><span class="title">' + (n === 1 ? "1 small thing" : n + " small things") + '</span>' +
+    '<span class="dec-small">Routine tidying where nothing is lost. Open any one to read it or decide it alone.</span></div><div class="actions">' +
+    (S.dAll ? dBtn("yes", "all-yes", "", n === 1 ? "Yes, approve it" : "Yes, approve all " + n, busy) + dBtn("no", "all-no", "", "Cancel")
+            : dBtn("yes", "all", "", n === 1 ? "Approve" : "Approve all " + n, busy)) + '</div>';
+  items.forEach(d => {
+    h += '<div class="dec-row"><span>' + esc(d.title) + '</span>' + dBtn("link", "open", d.id, "Open") + '</div>';
+    if (S.dErr[d.id]) h += '<div class="dec-err">' + esc(S.dErr[d.id]) + '</div>';
+  });
+  return h + '</li>';
+}
+
+function renderDecisions() {
+  const box = el("decisions"), active = document.activeElement;
+  const typing = active && active.tagName === "TEXTAREA" && box.contains(active) ? active.dataset.id : "";
+  const by = (a, b) => String(a.topic || "").localeCompare(String(b.topic || "")) || (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.title || "").localeCompare(String(b.title || ""));
+  const rows = S.decisions.filter(d => d.title).sort(by);
+  const small = rows.filter(dSmall);
+  box.innerHTML = rows.filter(d => !dDone(d) && !dSmall(d)).map(decisionCard).join("") + (small.length ? decisionSmall(small) : "") + rows.filter(dDone).map(decisionDone).join("");
+  box.querySelectorAll("textarea").forEach(t => { t.value = S.dDraft[t.dataset.id] || ""; if (t.dataset.id === typing) t.focus(); });
+  waitCount();
+}
+
+// The only thing this page writes on a decision: the person's answer.
+async function decide(id, status, note) {
+  const d = S.decisions.find(x => x.id === id);
+  if (!db || !d || S.dBusy[id]) return;
+  S.dBusy[id] = true; delete S.dErr[id]; delete S.dOpen[id]; renderDecisions();
+  const back = status === "waiting";
+  try { await db.doc("decisions/" + id).update({ status: status, note: note || "", decided_at: back ? "" : stamp() }); if (!back) delete S.dDraft[id]; }
+  catch (e) { S.dErr[id] = "That didn't save. Please try again in a moment."; }
+  delete S.dBusy[id]; renderDecisions();
 }
 
 // ---- which sections this person wants, and their weekly goals
 // "To do" and "Waiting for your answer" always show. The rest are the person's choice; with no choice recorded, everything but goals shows.
 function wants(key) {
   const list = S.meta && Array.isArray(S.meta.sections) ? S.meta.sections : null;
-  return list ? list.includes(key) : key !== "goals";
+  return list ? list.includes(key) : key !== "goals" && key !== "calories";
 }
 function renderSections() {
   [["goals", "s-goals"], ["events", "s-today"], ["dates", "s-dates"], ["filed", "s-filed"]].forEach(p => { el(p[1]).hidden = !wants(p[0]); });
-  const side = ["s-today", "s-dates", "s-filed"].some(id => !el(id).hidden);
+  el("s-kcal").hidden = !(wants("calories") && !!kcalCfg());
+  const side = ["s-kcal", "s-today", "s-dates", "s-filed"].some(id => !el(id).hidden);
   el("col-side").hidden = !side;
   el("desk-grid").classList.toggle("one", !side);
 }
@@ -814,6 +947,96 @@ function startCalendar() {
 }
 setInterval(() => { try { if (calWatches && calDay !== todayIso()) { startCalendar(); renderEvents(); renderTodos(); } } catch (e) {} }, 600000);
 
+// ---- calories today, read live from the user's own Google Sheet (the opt-in "calories" section). Read only.
+// desk/meta.calories names the sheet: sheet_id, tab (one row per day), the column headings for date, eaten, budget and left,
+// and base_budget, a cell holding the plain daily budget, shown before anything is logged for the day.
+S.kcal = { row: null, base: null, read: false, note: "" };
+let kcalWatches = null, kcalDay = "";
+const kcalCfg = () => (S.meta && S.meta.calories && S.meta.calories.sheet_id) ? S.meta.calories : null;
+const kNum = v => { const t = String(v == null ? "" : v).trim().replace(/[,\s]/g, "").replace(/[−–]/g, "-"); if (!t) return null; const n = Number(t); return isFinite(n) ? n : null; };
+function kDay(v) {
+  const t = String(v == null ? "" : v).trim();
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t); if (m) return m[1] + "-" + m[2].padStart(2, "0") + "-" + m[3].padStart(2, "0");
+  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t); if (m) return m[3] + "-" + m[1].padStart(2, "0") + "-" + m[2].padStart(2, "0");
+  return "";
+}
+// The Sheets answer's shape isn't fixed when it reaches the page, so the values are looked for wherever they are.
+// A range with nothing in it comes back without values; that counts as empty, not as unreadable.
+function sheetValues(p) {
+  let found = null;
+  const walk = (v, depth) => {
+    if (found !== null || v == null || depth > 6) return;
+    if (typeof v === "string") { const t = v.trim(); if (t[0] === "{" || t[0] === "[") { try { walk(JSON.parse(t), depth + 1); } catch (e) {} } return; }
+    if (Array.isArray(v)) { v.forEach(x => walk(x, depth + 1)); return; }
+    if (typeof v !== "object") return;
+    if (Array.isArray(v.values)) { found = v.values; return; }
+    if (typeof v.range === "string" && typeof v.values === "undefined" && !v.content) { found = []; return; }
+    ["content", "text", "result", "payload", "data"].forEach(k => { if (typeof v[k] !== "undefined") walk(v[k], depth + 1); });
+  };
+  walk(p, 0);
+  return found;
+}
+function kcalRow(values, cfg) {
+  if (!values.length) return null;
+  const head = values[0].map(h => String(h || "").trim().toLowerCase());
+  const col = (name, dflt) => head.indexOf(String(name || dflt).trim().toLowerCase());
+  const di = col(cfg.date, "Date"), ei = col(cfg.eaten, "Eaten"), bi = col(cfg.budget, "Budget"), li = col(cfg.left, "Remaining");
+  if (di < 0 || ei < 0) return { bad: true };
+  const today = todayIso();
+  for (let i = values.length - 1; i > 0; i--) {
+    const r = values[i] || [];
+    if (kDay(r[di]) === today) return { eaten: kNum(r[ei]), budget: bi >= 0 ? kNum(r[bi]) : null, left: li >= 0 ? kNum(r[li]) : null };
+  }
+  return null;
+}
+function kcalMessage(e) {
+  const c = e && e.code;
+  if (c === "needs_reauth") return "Your Google Sheets connection needs renewing. Reconnect it in Claude's settings.";
+  if (c === "server_not_connected" || c === "selection_required") return "Google Sheets isn't connected for this page. Add it in Claude's settings.";
+  if (c === "not_in_manifest" || c === "approval_required" || c === "consent_required" || c === "blocked_by_policy") return "This page isn't allowed to read your food log yet. Reload the page and choose Allow.";
+  return "Your food log can't be read right now." + detail(e);
+}
+function startKcal() {
+  const cfg = kcalCfg();
+  if (!mcp || !cfg || !wants("calories")) return;
+  if (kcalWatches && kcalDay === todayIso()) return;
+  if (kcalWatches) kcalWatches.forEach(u => { try { if (typeof u === "function") u(); else if (u && typeof u.unsubscribe === "function") u.unsubscribe(); } catch (e) {} });
+  kcalDay = todayIso(); S.kcal = { row: null, base: null, read: false, note: "" };
+  const server = cfg.server || "Google Sheets";
+  const watch = (range, take) => mcp.watchTool(server, "get_values", { spreadsheetId: String(cfg.sheet_id), range: String(range) }, ev => {
+    if (ev.type === "error") { S.kcal.note = kcalMessage(ev.error); renderKcal(); return; }
+    const vals = sheetValues(ev.result && ev.result.payload);
+    if (vals === null) { S.kcal.note = kcalMessage({ code: "unreadable answer" }); renderKcal(); return; }
+    take(vals); S.kcal.note = ""; renderKcal();
+  }, { refetchInterval: 300000 });
+  kcalWatches = [watch(cfg.tab || "Daily", vals => { S.kcal.row = kcalRow(vals, cfg); S.kcal.read = true; })];
+  if (cfg.base_budget) kcalWatches.push(watch(cfg.base_budget, vals => { S.kcal.base = kNum(vals[0] && vals[0][0]); }));
+}
+setInterval(() => { try { if (kcalWatches && kcalDay !== todayIso()) { startKcal(); renderKcal(); } } catch (e) {} }, 600000);
+function renderKcal() {
+  const sec = el("s-kcal"); if (!sec || sec.hidden) return;
+  const k = S.kcal, r = k.row, note = el("kcal-note"), box = el("kcal-dial");
+  const n = v => Math.round(v).toLocaleString();
+  if (r && r.bad) { box.innerHTML = ""; note.textContent = "Your food log's columns have changed. Tell Carson: check my calories on the desk."; return; }
+  if (!k.read) { box.innerHTML = ""; note.textContent = k.note || "Reading your food log…"; return; }
+  const empty = !r || !(r.eaten > 0);
+  const budget = r && r.budget != null ? r.budget : k.base;
+  if (budget == null || !(budget > 0)) { box.innerHTML = ""; note.textContent = k.note || (empty ? "Nothing logged yet." : "Your budget for today can't be found."); return; }
+  const eaten = empty ? 0 : r.eaten;
+  const left = empty ? budget : (r.left != null ? r.left : budget - eaten);
+  const cls = left < 0 ? "over" : left <= 100 && !empty ? "near" : "ok";
+  const frac = Math.max(0, Math.min(1, eaten / budget));
+  const arc = "M 20 110 A 90 90 0 0 1 200 110";
+  box.innerHTML = '<svg viewBox="0 0 220 128" role="img" aria-label="' + (left < 0 ? n(-left) + " calories over" : n(left) + " calories left") + ", budget " + n(budget) + '">' +
+    '<path class="track" d="' + arc + '" fill="none" stroke-width="18"/>' +
+    (left < 0 ? '<path class="over" d="' + arc + '" fill="none" stroke-width="18"/>'
+      : frac > 0 ? '<path class="' + cls + '" d="' + arc + '" fill="none" stroke-width="18" pathLength="100" stroke-dasharray="' + (frac * 100).toFixed(2) + ' 100"/>' : "") +
+    '<text class="big ' + cls + '" x="110" y="96" text-anchor="middle" stroke="none">' + n(Math.abs(left)) + '</text>' +
+    '<text class="unit" x="110" y="120" text-anchor="middle">' + (left < 0 ? "over" : "left") + '</text></svg>' +
+    '<p class="kcal-line">' + (empty ? "Nothing logged yet · budget " + n(budget) : n(eaten) + " of " + n(budget) + " eaten") + '</p>';
+  note.textContent = k.note ? k.note + " Showing the last reading." : "";
+}
+
 function startTodoist() {
   if (todoistWatch || !mcp || !S.meta) return;
   const server = S.meta.todoist_server || "Todoist";
@@ -922,6 +1145,34 @@ el("all-list").addEventListener("click", e => {
   else if (b.dataset.do === "remove-yes") { b.disabled = true; removeTodo(id); }
 });
 el("waiting").addEventListener("click", e => { const b = e.target.closest("button[data-a]"); if (b) { b.disabled = true; answer(b.dataset.id, b.dataset.a); } });
+el("decisions").addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") S.dDraft[e.target.dataset.id] = e.target.value; });
+el("decisions").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
+  const id = b.dataset.id, what = b.dataset.d;
+  if (what === "show") S.dShown[id] = !S.dShown[id];
+  else if (what === "open") { S.dOpened[id] = true; S.dShown[id] = true; }
+  else if (what === "modify" || what === "ignore") S.dOpen[id] = what;
+  else if (what === "cancel") delete S.dOpen[id];
+  else if (what === "all") S.dAll = true;
+  else if (what === "all-no") S.dAll = false;
+  else if (what === "all-yes") {
+    S.dAll = false;
+    const items = S.decisions.filter(dSmall);
+    for (let i = 0; i < items.length; i++) await decide(items[i].id, "approved");   // one write at a time
+    return;
+  }
+  else if (what === "approve") return decide(id, "approved");
+  else if (what === "postpone") return decide(id, "postponed");
+  else if (what === "ignore-yes") return decide(id, "ignored");
+  else if (what === "undo") return decide(id, "waiting");
+  else if (what === "save") {
+    const v = (S.dDraft[id] || "").trim();
+    if (!v) { const t = el("dmod-" + id); if (t) t.focus(); return; }
+    return decide(id, "modified", v);
+  }
+  renderDecisions();
+  if (what === "modify") { const t = el("dmod-" + id); if (t) t.focus(); }
+});
 el("today").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
 (async () => {
@@ -937,8 +1188,10 @@ el("today").textContent = new Date().toLocaleDateString(undefined, { weekday: "l
     S.meta = snap.data(); S.ready = true; renderMeta();
     const liveCal = liveCalendar();
     let why = null;
-    if (!mcp && (S.meta.todo_app === "todoist" || liveCal)) { try { mcp = await window.claude.use("mcp"); } catch (e) { mcp = null; why = e; } }
+    const liveKcal = wants("calories") && !!kcalCfg();
+    if (!mcp && (S.meta.todo_app === "todoist" || liveCal || liveKcal)) { try { mcp = await window.claude.use("mcp"); } catch (e) { mcp = null; why = e; } }
     if (liveCal && mcp) { try { startCalendar(); } catch (e) {} }
+    if (liveKcal) { if (mcp) { try { startKcal(); } catch (e) { S.kcal.note = kcalMessage(e); } } else { S.kcal.note = "Your food log can't be read in this view." + (detail(why) || " (Detail: connectors unavailable)"); } }
     if (S.meta.todo_app === "todoist") {
       if (mcp) { try { startTodoist(); } catch (e) { S.todoNote = "Your Todoist tasks can't be shown in this view." + detail(e); } try { watchGoalTasks(); } catch (e) {} }
       else { S.todoNote = "Your Todoist tasks can't be shown in this view." + (detail(why) || " (Detail: connectors unavailable)"); }
@@ -952,7 +1205,7 @@ el("today").textContent = new Date().toLocaleDateString(undefined, { weekday: "l
       db.collection("goal_log").onSnapshot(snap => { S.goalLog = snap.docs.map(d => Object.assign({ id: d.id }, d.data() || {})); renderGoals(); }, () => {});
     }
     renderTabs(); renderSections();
-    renderTodos(); renderEvents(); renderBook(); renderGoals();
+    renderTodos(); renderEvents(); renderBook(); renderGoals(); renderKcal();
   }, fail);
 
   const sub = (name, key, render) => db.collection(name).onSnapshot(snap => {
@@ -962,6 +1215,7 @@ el("today").textContent = new Date().toLocaleDateString(undefined, { weekday: "l
   sub("dates", "dates", renderDates);
   sub("filed", "filed", renderFiled);
   sub("waiting", "waiting", renderWaiting);
+  sub("decisions", "decisions", renderDecisions);
 })();
 </script>
 </body>

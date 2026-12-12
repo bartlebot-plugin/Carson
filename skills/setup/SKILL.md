@@ -9,7 +9,7 @@ description: >
   first-time setup interview that creates the Carson folder, reopens it later to
   change any choice, and pauses or stops Carson when asked.
 metadata:
-  version: "0.14.1"
+  version: "0.18.0"
 ---
 
 # Setup
@@ -107,7 +107,7 @@ Read `references/existing-papers.md` and ask its one question before building an
    - `people.md` (if Step 2 has not already written it)
    - `notebook.md`, containing the heading "Carson's notebook" and one line: "Corrections and lasting preferences, one dated line each."
    - `pending.md`, containing the heading "Waiting for an answer" and one line: "Suggestions Carson has made that have not been answered yet."
-   - `proposals.md`, containing the heading "Carson's suggestions" and the line "No suggestions."
+   - `decisions.md`, containing the heading "Decisions," the line "Things Carson has worked out and needs your answer on.", and three empty headings: "Waiting," "Decided, not yet carried out," and "Ignored."
    - `tidy-report.md`, containing the heading "Tidy report" and the line "No report yet."
    - `todos.md` and `dates.md`, each with a heading and no entries. Create them now even if another app is chosen later; they stay empty unless Carson's own list or date book is in use.
 5. `CLAUDE.md` at the top of the Carson folder, from `<plugin root>/references/templates/claude-md.md`, with every `{GOES_BY}` replaced. If a `CLAUDE.md` is already there and Carson did not write it, do not replace it: tell the user and ask.

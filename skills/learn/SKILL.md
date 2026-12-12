@@ -8,7 +8,7 @@ description: >
   into proposed changes to the filing protocol and the preferences file, and
   applies them after the user agrees.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Learn
@@ -61,11 +61,13 @@ Before proposing a new rule, look for an existing one it should replace or merge
 4. In `_system/notebook.md`, move each notebook line that is now covered by a rule under a heading "Now standing rules," so it is not proposed again. Move lines that were declined under "Decided against."
 5. Say what changed, in one line.
 
-If `_system/proposals.md` has proposals waiting from a scheduled review, present those first.
+If decisions under the topic "How Carson files" are waiting from a scheduled review (decisions skill, `../decisions/SKILL.md`), present those first, and carry out the user's answers as that skill describes.
 
 ## In a scheduled run
 
-Never ask and never change the protocol, the preferences, or the people list. Write the proposals to `_system/proposals.md`, replacing its contents, under the heading "Carson's suggestions" with the date, one numbered line each in everyday words. If there is nothing to propose, leave the file saying "No suggestions" and the date. The morning brief tells the user suggestions are waiting.
+Never ask and never change the protocol, the preferences, or the people list. Write each proposal as a decision (decisions skill, `../decisions/SKILL.md`) under the topic "How Carson files": the title says what would change in everyday words, and its Change line names the file and holds the rule's present wording, if it replaces one, and the proposed wording. A proposal to remove a rule shows the rule under "Now" and "Remove this rule." under "Proposed." Never raise again a proposal that is waiting or was ignored. If there is nothing to propose, write nothing.
+
+When one of these is approved, make the change and do step 4 above for the notebook lines it covers. When one is ignored, move its notebook lines under "Decided against." The Desk and the morning brief tell the user decisions are waiting.
 
 ## When the user asks what Carson has learned
 

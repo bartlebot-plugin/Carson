@@ -7,7 +7,7 @@ description: >
   questions about using Carson in plain words and points to the right thing to
   say.
 metadata:
-  version: "0.14.0"
+  version: "0.18.0"
 ---
 
 # Help
@@ -17,7 +17,7 @@ Answer questions about how to use Carson, briefly and in plain words. The person
 ## Where the answers are
 
 1. `<plugin root>/README.md` (the plugin root is two levels above this skill's base directory): what Carson does and does not do.
-2. The other skills' files, for how a particular thing works: `../setup/`, `../file/`, `../tasks-and-dates/`, `../brief/`, `../review/`, `../tidy/`, `../learn/`, `../desk/`, `../money/`, `../routines/`, `../bring-in/`, `../goals/`.
+2. The other skills' files, for how a particular thing works: `../setup/`, `../file/`, `../tasks-and-dates/`, `../brief/`, `../review/`, `../tidy/`, `../learn/`, `../desk/`, `../money/`, `../routines/`, `../bring-in/`, `../goals/`, `../decisions/`.
 3. In the user's Carson folder: `How to use Carson.md`, `_system/settings.md`, their profile in `_system/users/`, `_system/filing-protocol.md`, and `_system/preferences.md`, for how their own Carson is set up.
 
 Read what the question needs before answering. Do not answer from memory of how such tools usually work.
@@ -32,6 +32,7 @@ Read what the question needs before answering. Do not answer from memory of how 
   - File a document: attach it and say "file this."
   - Find something: "Where is my car insurance policy?"
   - See what needs doing: "Brief me," or open your desk.
+  - Decide what Carson has worked out: "Show my decisions," or use the buttons on your Desk.
   - Look back: "How did today go?"
   - Keep things in order: "Tidy up."
   - Keep a budget: "Set up my budget."

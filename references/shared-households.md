@@ -23,6 +23,7 @@ From then on, "the user" and "the profile" in every skill mean that person and t
 | the profile | this person's profile, `_system/users/<name>.md` |
 | `_inbox/` | the owner: `_inbox/` itself. Every other member: `_inbox/<name>/` |
 | `_system/pending.md` | the owner: that file. Every other member: `_system/users/<name>/pending.md` |
+| `_system/decisions.md` | the same pattern. Decisions about what the household shares (the filing rules, tidying, a paper nobody could identify) go to the owner |
 | `_system/todos.md` | the same pattern: the owner's stays where it is; a member's is `_system/users/<name>/todos.md` |
 | `_system/dates.md` | the same pattern |
 | the email drop box | this person's own, from their profile |

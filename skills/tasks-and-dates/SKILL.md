@@ -8,7 +8,7 @@ description: >
   other Carson skill how to read and write todos and dates for whichever apps the
   user chose in setup.
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Todos and dates
@@ -79,7 +79,7 @@ Look for an open todo or an upcoming event that already covers the same thing (s
 
 `- [YYYY-MM-DD] Todo | Pay water bill, $63.20 | due 2026-12-05 | Home | from: 2026-11-14 - Water bill.pdf`
 
-When the user asks "what is waiting for me?" or answers a suggestion later, read the list, present it as in "Asking first," add what is approved, and take answered lines out of the file (approved or declined). Lines whose date has passed are shown once more as "This one has passed. Shall I drop it?"
+When the user asks "what is waiting for me?" or answers a suggestion later, read the list, present it as in "Asking first," add what is approved, and take answered lines out of the file (approved or declined). Lines whose date has passed are shown once more as "This one has passed. Shall I drop it?" Then, if decisions are waiting in `_system/decisions.md`, show those as the decisions skill describes (`../decisions/SKILL.md`).
 
 ## Where todos live
 
@@ -174,7 +174,7 @@ After adding, completing, or changing a todo or an event, or answering a suggest
 
 ## Answering "what's on my list?" and "what's due?"
 
-Read the todo app and the calendar for the next seven days (or the period asked about), plus `Reference/Key dates.md` for the next thirty. Answer in short lines, most urgent first: overdue, due today, due this week, then dates coming up. If there is nothing, say "Nothing is due." Mention how many suggestions are waiting in the pending list, if any.
+Read the todo app and the calendar for the next seven days (or the period asked about), plus `Reference/Key dates.md` for the next thirty. Answer in short lines, most urgent first: overdue, due today, due this week, then dates coming up. If there is nothing, say "Nothing is due." Mention how many suggestions are waiting in the pending list, and how many decisions, if any.
 
 ## Checking details
 

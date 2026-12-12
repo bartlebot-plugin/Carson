@@ -23,6 +23,7 @@ A scan is easier for Carson to read than a plain photo. If your phone offers "Sc
 - "Brief me." (What is on today and what is due.)
 - "How did today go?" (What got done and what is left.)
 - "What is waiting for me?" (Carson lists its suggestions you have not answered yet.)
+- "Show my decisions." (Larger things Carson has worked out and needs your say on. Approve, change, postpone, or ignore each, here or on your desk.)
 - "Tidy up." (Carson checks that everything is filed properly.)
 - "Set up my budget." (Carson keeps a simple budget from your statements.)
 - "Show me my budget." (What you planned, what you spent, and what is left.)
